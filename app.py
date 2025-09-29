@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request, redirect, url_for
 from flask_sqlalchemy import SQLAlchemy
 
 app = Flask(__name__)
@@ -17,7 +17,14 @@ def index():
     todo_list = ToDo.query.all()
     print(todo_list)
     return render_template('index.html', todo_list=todo_list)
-
+@app.route('/add', methods=['POST'])
+def add():
+    # add new item
+    title=request.form.get('title')
+    new_todo = ToDo(title=title, complete=False)
+    db.session.add(new_todo)
+    db.session.commit()
+    return redirect(url_for('index'))
 
 if __name__ == '__main__':
     with app.app_context():
