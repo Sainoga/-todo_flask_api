@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <title>Todo</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.5.0/dist/semantic.min.css">
+<script src="https://cdn.jsdelivr.net/npm/semantic-ui@2.5.0/dist/semantic.min.js"></script>
 </head>
 <body>
 <h1>Todo App</h1>
@@ -15,7 +17,8 @@
       </div>
 </form>
     {% for todo in todo_list %}
-        <p> {{ todo.id }} | {{todo.title}}</p>
+    <div class="ui segment">
+        <p class="ui big header"> {{ todo.id }} | {{todo.title}}</p>
 
         {% if todo.complite == False %}
             <span>Not Complete</span>
@@ -23,9 +26,9 @@
             <span>Completed</span>
         {% endif %}
 
-        <a href="/update/{{ todo.id }}">Update</a>
-        <a href="/delete/{{ todo.id }}">Delete</a>
-
+        <a class="ui blue button" href="/update/{{ todo.id }}">Update</a>
+        <a class="ui red button" href="/delete/{{ todo.id }}">Delete</a>
+    </div>
     {% endfor %}
 </body>
 </html>
