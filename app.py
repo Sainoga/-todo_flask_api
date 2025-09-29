@@ -21,10 +21,12 @@ def index():
 
 if __name__ == '__main__':
     with app.app_context():
-        db.create_all()
+        db.create_all()  # Creating db
 
-        new_todo=ToDo(title='todo 1', complete=False)
-        db.session.add(new_todo)
-        db.session.commit()
 
-        app.run(debug=True)
+        if not ToDo.query.first():
+            new_todo = ToDo(title='todo 1', complete=False)
+            db.session.add(new_todo)
+            db.session.commit()
+
+    app.run(debug=True)
