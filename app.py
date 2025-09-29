@@ -18,4 +18,9 @@ def index():
 
 if __name__ == '__main__':
     db.create_all()
+
+    new_todo=ToDo(title='todo 1', complete=False)
+    db.session.add(new_todo)
+    db.session.commit()
+
     app.run(debug=True)
