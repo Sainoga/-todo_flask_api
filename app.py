@@ -13,6 +13,9 @@ class ToDo(db.Model):
 
 @app.route('/')
 def index():
+    # show all todos
+    todo_list = ToDo.query.all()
+    print(todo_list)
     return render_template('index.html')
 
 
