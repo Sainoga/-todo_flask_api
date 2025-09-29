@@ -16,14 +16,15 @@ def index():
     # show all todos
     todo_list = ToDo.query.all()
     print(todo_list)
-    return render_template('index.html')
+    return render_template('index.html', todo_list=todo_list)
 
 
 if __name__ == '__main__':
-    db.create_all()
+    with app.app_context():
+        db.create_all()
 
-    new_todo=ToDo(title='todo 1', complete=False)
-    db.session.add(new_todo)
-    db.session.commit()
+        new_todo=ToDo(title='todo 1', complete=False)
+        db.session.add(new_todo)
+        db.session.commit()
 
-    app.run(debug=True)
+        app.run(debug=True)
